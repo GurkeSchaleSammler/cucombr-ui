@@ -1,0 +1,25 @@
+<div class="cuc-button-stage" #stage>
+  <canvas #sprayCanvas class="cuc-button__spray-canvas"></canvas>
+
+  <button
+    #buttonElement
+    class="cuc-button"
+    [class.cuc-button--slippery]="mood() === 'slippery'"
+    [attr.data-mood]="mood()"
+    [disabled]="disabled()"
+    [type]="type()"
+    (click)="onClick($event)"
+  >
+    <span class="cuc-button__skin" aria-hidden="true">
+      <span class="cuc-button__flesh">
+        <span class="cuc-button__seeds"></span>
+        <span class="cuc-button__droplets"></span>
+        <span class="cuc-button__gloss"></span>
+      </span>
+    </span>
+
+    <span class="cuc-button__label">
+      <ng-content></ng-content>
+    </span>
+  </button>
+</div>
